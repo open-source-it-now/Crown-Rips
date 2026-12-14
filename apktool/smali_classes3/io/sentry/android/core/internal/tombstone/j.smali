@@ -1,0 +1,6 @@
+.class public abstract Lio/sentry/android/core/internal/tombstone/j;
+.super Lcom/google/protobuf/p;
+.source "r8-map-id-2e31a9bd83731f5329019b7ac058d204e752a3c02438e3e67b0ebaec9a8f4b73"
+
+# interfaces
+.implements Lcom/google/protobuf/E;

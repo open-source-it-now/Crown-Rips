@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="com.optimove.sdk.core.xml" />
+        <exclude domain="sharedpref" path="com.optimove.sdk.user_ids.xml" />
+        <exclude domain="sharedpref" path="com.optimove.sdk.local_init.xml" />
+        <exclude domain="sharedpref" path="com.optimove.sdk.registration_preferences.xml" />
+        <exclude domain="sharedpref" path="optimobile_prefs.xml" />
+        <exclude domain="sharedpref" path="appsflyer-data" />
+        <exclude domain="sharedpref" path="appsflyer-purchase-data" />
+        <exclude domain="database" path="afpurchases.db" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="com.optimove.sdk.core.xml" />
+        <exclude domain="sharedpref" path="com.optimove.sdk.user_ids.xml" />
+        <exclude domain="sharedpref" path="com.optimove.sdk.local_init.xml" />
+        <exclude domain="sharedpref" path="com.optimove.sdk.registration_preferences.xml" />
+        <exclude domain="sharedpref" path="optimobile_prefs.xml" />
+        <exclude domain="sharedpref" path="appsflyer-data" />
+        <exclude domain="sharedpref" path="appsflyer-purchase-data" />
+        <exclude domain="database" path="afpurchases.db" />
+    </device-transfer>
+</data-extraction-rules>

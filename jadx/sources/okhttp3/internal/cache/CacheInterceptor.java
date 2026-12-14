@@ -1,0 +1,247 @@
+package okhttp3.internal.cache;
+
+import java.io.IOException;
+import java.util.concurrent.TimeUnit;
+import kotlin.Metadata;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.text.StringsKt;
+import okhttp3.Cache;
+import okhttp3.Call;
+import okhttp3.EventListener;
+import okhttp3.Headers;
+import okhttp3.Interceptor;
+import okhttp3.Protocol;
+import okhttp3.Request;
+import okhttp3.Response;
+import okhttp3.ResponseBody;
+import okhttp3.internal.Util;
+import okhttp3.internal.connection.RealCall;
+import okhttp3.internal.http.HttpHeaders;
+import okhttp3.internal.http.HttpMethod;
+import okhttp3.internal.http.RealResponseBody;
+import okio.AbstractC8560s;
+import okio.C8539G;
+import okio.C8549h;
+import okio.InterfaceC8537E;
+import okio.InterfaceC8538F;
+import okio.InterfaceC8550i;
+import okio.InterfaceC8551j;
+
+/* JADX INFO: compiled from: r8-map-id-2e31a9bd83731f5329019b7ac058d204e752a3c02438e3e67b0ebaec9a8f4b73 */
+/* JADX INFO: loaded from: classes3.dex */
+@Metadata(m34230d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\u0018\u0000 \u000f2\u00020\u0001:\u0001\u000fB\u000f\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\u0002\u0010\u0004J\u001a\u0010\u0007\u001a\u00020\b2\b\u0010\t\u001a\u0004\u0018\u00010\n2\u0006\u0010\u000b\u001a\u00020\bH\u0002J\u0010\u0010\f\u001a\u00020\b2\u0006\u0010\r\u001a\u00020\u000eH\u0016R\u0016\u0010\u0002\u001a\u0004\u0018\u00010\u0003X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0010"}, m34231d2 = {"Lokhttp3/internal/cache/CacheInterceptor;", "Lokhttp3/Interceptor;", "cache", "Lokhttp3/Cache;", "(Lokhttp3/Cache;)V", "getCache$okhttp", "()Lokhttp3/Cache;", "cacheWritingResponse", "Lokhttp3/Response;", "cacheRequest", "Lokhttp3/internal/cache/CacheRequest;", "response", "intercept", "chain", "Lokhttp3/Interceptor$Chain;", "Companion", "okhttp"}, m34232k = 1, m34233mv = {1, 6, 0}, m34235xi = 48)
+public final class CacheInterceptor implements Interceptor {
+
+    /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
+    public static final Companion INSTANCE = new Companion(null);
+    private final Cache cache;
+
+    /* JADX INFO: compiled from: r8-map-id-2e31a9bd83731f5329019b7ac058d204e752a3c02438e3e67b0ebaec9a8f4b73 */
+    @Metadata(m34230d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0018\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00042\u0006\u0010\u0006\u001a\u00020\u0004H\u0002J\u0010\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\nH\u0002J\u0010\u0010\u000b\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\nH\u0002J\u0014\u0010\f\u001a\u0004\u0018\u00010\r2\b\u0010\u000e\u001a\u0004\u0018\u00010\rH\u0002¨\u0006\u000f"}, m34231d2 = {"Lokhttp3/internal/cache/CacheInterceptor$Companion;", "", "()V", "combine", "Lokhttp3/Headers;", "cachedHeaders", "networkHeaders", "isContentSpecificHeader", "", "fieldName", "", "isEndToEnd", "stripBody", "Lokhttp3/Response;", "response", "okhttp"}, m34232k = 1, m34233mv = {1, 6, 0}, m34235xi = 48)
+    public static final class Companion {
+        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            this();
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public final Headers combine(Headers cachedHeaders, Headers networkHeaders) {
+            Headers.Builder builder = new Headers.Builder();
+            int size = cachedHeaders.size();
+            int i10 = 0;
+            int i11 = 0;
+            while (i11 < size) {
+                int i12 = i11 + 1;
+                String strName = cachedHeaders.name(i11);
+                String strValue = cachedHeaders.value(i11);
+                if ((!StringsKt.m35022w("Warning", strName, true) || !StringsKt.m35015K(strValue, "1", false, 2, null)) && (isContentSpecificHeader(strName) || !isEndToEnd(strName) || networkHeaders.get(strName) == null)) {
+                    builder.addLenient$okhttp(strName, strValue);
+                }
+                i11 = i12;
+            }
+            int size2 = networkHeaders.size();
+            while (i10 < size2) {
+                int i13 = i10 + 1;
+                String strName2 = networkHeaders.name(i10);
+                if (!isContentSpecificHeader(strName2) && isEndToEnd(strName2)) {
+                    builder.addLenient$okhttp(strName2, networkHeaders.value(i10));
+                }
+                i10 = i13;
+            }
+            return builder.build();
+        }
+
+        private final boolean isContentSpecificHeader(String fieldName) {
+            return StringsKt.m35022w("Content-Length", fieldName, true) || StringsKt.m35022w("Content-Encoding", fieldName, true) || StringsKt.m35022w("Content-Type", fieldName, true);
+        }
+
+        private final boolean isEndToEnd(String fieldName) {
+            return (StringsKt.m35022w("Connection", fieldName, true) || StringsKt.m35022w("Keep-Alive", fieldName, true) || StringsKt.m35022w("Proxy-Authenticate", fieldName, true) || StringsKt.m35022w("Proxy-Authorization", fieldName, true) || StringsKt.m35022w("TE", fieldName, true) || StringsKt.m35022w("Trailers", fieldName, true) || StringsKt.m35022w("Transfer-Encoding", fieldName, true) || StringsKt.m35022w("Upgrade", fieldName, true)) ? false : true;
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public final Response stripBody(Response response) {
+            return (response == null ? null : response.body()) != null ? response.newBuilder().body(null).build() : response;
+        }
+
+        private Companion() {
+        }
+    }
+
+    public CacheInterceptor(Cache cache) {
+        this.cache = cache;
+    }
+
+    private final Response cacheWritingResponse(final CacheRequest cacheRequest, Response response) {
+        if (cacheRequest == null) {
+            return response;
+        }
+        InterfaceC8537E body = cacheRequest.getBody();
+        ResponseBody responseBodyBody = response.body();
+        Intrinsics.m34619d(responseBodyBody);
+        final InterfaceC8551j source = responseBodyBody.getBodySource();
+        final InterfaceC8550i interfaceC8550iM37039c = AbstractC8560s.m37039c(body);
+        InterfaceC8538F interfaceC8538F = new InterfaceC8538F() { // from class: okhttp3.internal.cache.CacheInterceptor$cacheWritingResponse$cacheWritingSource$1
+            private boolean cacheRequestClosed;
+
+            @Override // okio.InterfaceC8538F, java.io.Closeable, java.lang.AutoCloseable
+            public void close() {
+                if (!this.cacheRequestClosed && !Util.discard(this, 100, TimeUnit.MILLISECONDS)) {
+                    this.cacheRequestClosed = true;
+                    cacheRequest.abort();
+                }
+                source.close();
+            }
+
+            @Override // okio.InterfaceC8538F
+            public long read(C8549h sink, long byteCount) throws IOException {
+                Intrinsics.checkNotNullParameter(sink, "sink");
+                try {
+                    long j10 = source.read(sink, byteCount);
+                    if (j10 != -1) {
+                        sink.m36990v(interfaceC8550iM37039c.mo36999l(), sink.size() - j10, j10);
+                        interfaceC8550iM37039c.mo36984l0();
+                        return j10;
+                    }
+                    if (!this.cacheRequestClosed) {
+                        this.cacheRequestClosed = true;
+                        interfaceC8550iM37039c.close();
+                    }
+                    return -1L;
+                } catch (IOException e10) {
+                    if (this.cacheRequestClosed) {
+                        throw e10;
+                    }
+                    this.cacheRequestClosed = true;
+                    cacheRequest.abort();
+                    throw e10;
+                }
+            }
+
+            @Override // okio.InterfaceC8538F
+            /* JADX INFO: renamed from: timeout */
+            public C8539G getTimeout() {
+                return source.getTimeout();
+            }
+        };
+        return response.newBuilder().body(new RealResponseBody(Response.header$default(response, "Content-Type", null, 2, null), response.body().getContentLength(), AbstractC8560s.m37040d(interfaceC8538F))).build();
+    }
+
+    /* JADX INFO: renamed from: getCache$okhttp, reason: from getter */
+    public final Cache getCache() {
+        return this.cache;
+    }
+
+    @Override // okhttp3.Interceptor
+    public Response intercept(Interceptor.Chain chain) {
+        ResponseBody responseBodyBody;
+        ResponseBody responseBodyBody2;
+        ResponseBody responseBodyBody3;
+        Intrinsics.checkNotNullParameter(chain, "chain");
+        Call call = chain.call();
+        Cache cache = this.cache;
+        Response response = cache == null ? null : cache.get$okhttp(chain.request());
+        CacheStrategy cacheStrategyCompute = new CacheStrategy.Factory(System.currentTimeMillis(), chain.request(), response).compute();
+        Request networkRequest = cacheStrategyCompute.getNetworkRequest();
+        Response cacheResponse = cacheStrategyCompute.getCacheResponse();
+        Cache cache2 = this.cache;
+        if (cache2 != null) {
+            cache2.trackResponse$okhttp(cacheStrategyCompute);
+        }
+        RealCall realCall = call instanceof RealCall ? (RealCall) call : null;
+        EventListener eventListener = realCall != null ? realCall.getEventListener() : null;
+        if (eventListener == null) {
+            eventListener = EventListener.NONE;
+        }
+        if (response != null && cacheResponse == null && (responseBodyBody3 = response.body()) != null) {
+            Util.closeQuietly(responseBodyBody3);
+        }
+        if (networkRequest == null && cacheResponse == null) {
+            Response responseBuild = new Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(504).message("Unsatisfiable Request (only-if-cached)").body(Util.EMPTY_RESPONSE).sentRequestAtMillis(-1L).receivedResponseAtMillis(System.currentTimeMillis()).build();
+            eventListener.satisfactionFailure(call, responseBuild);
+            return responseBuild;
+        }
+        if (networkRequest == null) {
+            Intrinsics.m34619d(cacheResponse);
+            Response responseBuild2 = cacheResponse.newBuilder().cacheResponse(INSTANCE.stripBody(cacheResponse)).build();
+            eventListener.cacheHit(call, responseBuild2);
+            return responseBuild2;
+        }
+        if (cacheResponse != null) {
+            eventListener.cacheConditionalHit(call, cacheResponse);
+        } else if (this.cache != null) {
+            eventListener.cacheMiss(call);
+        }
+        try {
+            Response responseProceed = chain.proceed(networkRequest);
+            if (responseProceed == null && response != null && (responseBodyBody2 = response.body()) != null) {
+                Util.closeQuietly(responseBodyBody2);
+            }
+            if (cacheResponse != null) {
+                if (responseProceed != null && responseProceed.code() == 304) {
+                    Response.Builder builderNewBuilder = cacheResponse.newBuilder();
+                    Companion companion = INSTANCE;
+                    Response responseBuild3 = builderNewBuilder.headers(companion.combine(cacheResponse.headers(), responseProceed.headers())).sentRequestAtMillis(responseProceed.sentRequestAtMillis()).receivedResponseAtMillis(responseProceed.receivedResponseAtMillis()).cacheResponse(companion.stripBody(cacheResponse)).networkResponse(companion.stripBody(responseProceed)).build();
+                    ResponseBody responseBodyBody4 = responseProceed.body();
+                    Intrinsics.m34619d(responseBodyBody4);
+                    responseBodyBody4.close();
+                    Cache cache3 = this.cache;
+                    Intrinsics.m34619d(cache3);
+                    cache3.trackConditionalCacheHit$okhttp();
+                    this.cache.update$okhttp(cacheResponse, responseBuild3);
+                    eventListener.cacheHit(call, responseBuild3);
+                    return responseBuild3;
+                }
+                ResponseBody responseBodyBody5 = cacheResponse.body();
+                if (responseBodyBody5 != null) {
+                    Util.closeQuietly(responseBodyBody5);
+                }
+            }
+            Intrinsics.m34619d(responseProceed);
+            Response.Builder builderNewBuilder2 = responseProceed.newBuilder();
+            Companion companion2 = INSTANCE;
+            Response responseBuild4 = builderNewBuilder2.cacheResponse(companion2.stripBody(cacheResponse)).networkResponse(companion2.stripBody(responseProceed)).build();
+            if (this.cache != null) {
+                if (HttpHeaders.promisesBody(responseBuild4) && CacheStrategy.INSTANCE.isCacheable(responseBuild4, networkRequest)) {
+                    Response responseCacheWritingResponse = cacheWritingResponse(this.cache.put$okhttp(responseBuild4), responseBuild4);
+                    if (cacheResponse != null) {
+                        eventListener.cacheMiss(call);
+                    }
+                    return responseCacheWritingResponse;
+                }
+                if (HttpMethod.INSTANCE.invalidatesCache(networkRequest.method())) {
+                    try {
+                        this.cache.remove$okhttp(networkRequest);
+                    } catch (IOException unused) {
+                    }
+                }
+            }
+            return responseBuild4;
+        } catch (Throwable th) {
+            if (response != null && (responseBodyBody = response.body()) != null) {
+                Util.closeQuietly(responseBodyBody);
+            }
+            throw th;
+        }
+    }
+}

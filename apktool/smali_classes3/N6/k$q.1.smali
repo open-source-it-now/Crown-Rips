@@ -1,0 +1,91 @@
+.class public final LN6/k$q;
+.super Ljava/lang/Object;
+.source "r8-map-id-2e31a9bd83731f5329019b7ac058d204e752a3c02438e3e67b0ebaec9a8f4b73"
+
+# interfaces
+.implements Lkotlin/jvm/functions/Function0;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = LN6/k;->e()Lh7/e;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = null
+.end annotation
+
+
+# static fields
+.field public static final a:LN6/k$q;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 1
+
+    .line 1
+    new-instance v0, LN6/k$q;
+
+    .line 2
+    .line 3
+    invoke-direct {v0}, LN6/k$q;-><init>()V
+
+    .line 4
+    .line 5
+    .line 6
+    sput-object v0, LN6/k$q;->a:LN6/k$q;
+
+    .line 7
+    .line 8
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a()Lkotlin/reflect/o;
+    .locals 0
+
+    .line 1
+    const-class p0, Lexpo/modules/filesystem/legacy/DeletingOptions;
+
+    .line 2
+    .line 3
+    invoke-static {p0}, Lkotlin/jvm/internal/F;->l(Ljava/lang/Class;)Lkotlin/reflect/o;
+
+    .line 4
+    .line 5
+    .line 6
+    move-result-object p0
+
+    .line 7
+    return-object p0
+.end method
+
+.method public bridge synthetic invoke()Ljava/lang/Object;
+    .locals 0
+
+    .line 1
+    invoke-virtual {p0}, LN6/k$q;->a()Lkotlin/reflect/o;
+
+    .line 2
+    .line 3
+    .line 4
+    move-result-object p0
+
+    .line 5
+    return-object p0
+.end method

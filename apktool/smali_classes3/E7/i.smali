@@ -1,0 +1,105 @@
+.class public abstract LE7/i;
+.super Ljava/lang/Object;
+.source "r8-map-id-2e31a9bd83731f5329019b7ac058d204e752a3c02438e3e67b0ebaec9a8f4b73"
+
+
+# static fields
+.field private static final a:Ljava/util/ArrayList;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 5
+
+    .line 1
+    const/4 v0, 0x4
+
+    .line 2
+    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    .line 3
+    .line 4
+    .line 5
+    move-result-object v0
+
+    .line 6
+    const/4 v1, 0x1
+
+    .line 7
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    .line 8
+    .line 9
+    .line 10
+    move-result-object v1
+
+    .line 11
+    const/16 v2, 0xa
+
+    .line 12
+    .line 13
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    .line 14
+    .line 15
+    .line 16
+    move-result-object v2
+
+    .line 17
+    const/16 v3, 0xb
+
+    .line 18
+    .line 19
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    .line 20
+    .line 21
+    .line 22
+    move-result-object v3
+
+    .line 23
+    const/16 v4, 0x9
+
+    .line 24
+    .line 25
+    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    .line 26
+    .line 27
+    .line 28
+    move-result-object v4
+
+    .line 29
+    filled-new-array {v0, v1, v2, v3, v4}, [Ljava/lang/Integer;
+
+    .line 30
+    .line 31
+    .line 32
+    move-result-object v0
+
+    .line 33
+    invoke-static {v0}, Lkotlin/collections/CollectionsKt;->h([Ljava/lang/Object;)Ljava/util/ArrayList;
+
+    .line 34
+    .line 35
+    .line 36
+    move-result-object v0
+
+    .line 37
+    sput-object v0, LE7/i;->a:Ljava/util/ArrayList;
+
+    .line 38
+    .line 39
+    return-void
+.end method
+
+.method public static final synthetic a()Ljava/util/ArrayList;
+    .locals 1
+
+    .line 1
+    sget-object v0, LE7/i;->a:Ljava/util/ArrayList;
+
+    .line 2
+    .line 3
+    return-object v0
+.end method

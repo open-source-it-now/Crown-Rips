@@ -1,0 +1,90 @@
+package com.google.android.recaptcha.internal;
+
+/* JADX INFO: compiled from: r8-map-id-2e31a9bd83731f5329019b7ac058d204e752a3c02438e3e67b0ebaec9a8f4b73 */
+/* JADX INFO: loaded from: classes3.dex */
+public final class zzxp extends zzsn implements zztt {
+    private static final zzxp zzb;
+    private static volatile zzua zzd;
+    private zzqm zze;
+    private String zzf;
+    private long zzg;
+    private zzqm zzh;
+    private String zzi;
+    private String zzj;
+
+    static {
+        zzxp zzxpVar = new zzxp();
+        zzb = zzxpVar;
+        zzsn.zzI(zzxp.class, zzxpVar);
+    }
+
+    private zzxp() {
+        zzqm zzqmVar = zzqm.zzb;
+        this.zze = zzqmVar;
+        this.zzf = "";
+        this.zzh = zzqmVar;
+        this.zzi = "";
+        this.zzj = "";
+    }
+
+    public static zzxp zzk() {
+        return zzb;
+    }
+
+    public final long zzf() {
+        return this.zzg;
+    }
+
+    public final zzqm zzg() {
+        return this.zzh;
+    }
+
+    @Override // com.google.android.recaptcha.internal.zzsn
+    protected final Object zzh(int i10, Object obj, Object obj2) {
+        zzua zzsiVar;
+        int i11 = i10 - 1;
+        if (i11 == 0) {
+            return (byte) 1;
+        }
+        if (i11 == 2) {
+            return zzsn.zzF(zzb, "\u0000\u0006\u0000\u0000\u0001\u0006\u0006\u0000\u0000\u0000\u0001\n\u0002Ȉ\u0003\u0002\u0004\n\u0005Ȉ\u0006Ȉ", new Object[]{"zze", "zzf", "zzg", "zzh", "zzi", "zzj"});
+        }
+        if (i11 == 3) {
+            return new zzxp();
+        }
+        zzyc zzycVar = null;
+        if (i11 == 4) {
+            return new zzxo(zzycVar);
+        }
+        if (i11 == 5) {
+            return zzb;
+        }
+        if (i11 != 6) {
+            throw null;
+        }
+        zzua zzuaVar = zzd;
+        if (zzuaVar != null) {
+            return zzuaVar;
+        }
+        synchronized (zzxp.class) {
+            try {
+                zzsiVar = zzd;
+                if (zzsiVar == null) {
+                    zzsiVar = new zzsi(zzb);
+                    zzd = zzsiVar;
+                }
+            } catch (Throwable th) {
+                throw th;
+            }
+        }
+        return zzsiVar;
+    }
+
+    public final zzqm zzi() {
+        return this.zze;
+    }
+
+    public final String zzl() {
+        return this.zzf;
+    }
+}

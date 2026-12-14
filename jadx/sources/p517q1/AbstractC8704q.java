@@ -1,0 +1,10 @@
+package p517q1;
+
+/* JADX INFO: renamed from: q1.q */
+/* JADX INFO: compiled from: r8-map-id-2e31a9bd83731f5329019b7ac058d204e752a3c02438e3e67b0ebaec9a8f4b73 */
+/* JADX INFO: loaded from: classes.dex */
+public abstract /* synthetic */ class AbstractC8704q {
+    /* JADX INFO: renamed from: a */
+    public static /* synthetic */ void m37401a() {
+    }
+}

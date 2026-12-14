@@ -1,0 +1,9 @@
+package p022B9;
+
+import kotlin.jvm.functions.Function0;
+
+/* JADX INFO: renamed from: B9.j */
+/* JADX INFO: compiled from: r8-map-id-2e31a9bd83731f5329019b7ac058d204e752a3c02438e3e67b0ebaec9a8f4b73 */
+/* JADX INFO: loaded from: classes3.dex */
+public interface InterfaceC0201j extends Function0 {
+}

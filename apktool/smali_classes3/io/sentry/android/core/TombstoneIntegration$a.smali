@@ -1,0 +1,95 @@
+.class public final Lio/sentry/android/core/TombstoneIntegration$a;
+.super Lio/sentry/hints/d;
+.source "r8-map-id-2e31a9bd83731f5329019b7ac058d204e752a3c02438e3e67b0ebaec9a8f4b73"
+
+# interfaces
+.implements Lio/sentry/hints/c;
+.implements Lio/sentry/hints/j;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lio/sentry/android/core/TombstoneIntegration;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "a"
+.end annotation
+
+
+# instance fields
+.field private final d:J
+
+.field private final e:Z
+
+
+# direct methods
+.method public constructor <init>(JLio/sentry/ILogger;JZ)V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0, p1, p2, p3}, Lio/sentry/hints/d;-><init>(JLio/sentry/ILogger;)V
+
+    .line 2
+    .line 3
+    .line 4
+    iput-wide p4, p0, Lio/sentry/android/core/TombstoneIntegration$a;->d:J
+
+    .line 5
+    .line 6
+    iput-boolean p6, p0, Lio/sentry/android/core/TombstoneIntegration$a;->e:Z
+
+    .line 7
+    .line 8
+    return-void
+.end method
+
+
+# virtual methods
+.method public a()Ljava/lang/Long;
+    .locals 2
+
+    .line 1
+    iget-wide v0, p0, Lio/sentry/android/core/TombstoneIntegration$a;->d:J
+
+    .line 2
+    .line 3
+    invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    .line 4
+    .line 5
+    .line 6
+    move-result-object p0
+
+    .line 7
+    return-object p0
+.end method
+
+.method public b()Z
+    .locals 0
+
+    .line 1
+    iget-boolean p0, p0, Lio/sentry/android/core/TombstoneIntegration$a;->e:Z
+
+    .line 2
+    .line 3
+    return p0
+.end method
+
+.method public f(Lio/sentry/protocol/x;)Z
+    .locals 0
+
+    .line 1
+    const/4 p0, 0x1
+
+    .line 2
+    return p0
+.end method
+
+.method public h(Lio/sentry/protocol/x;)V
+    .locals 0
+
+    .line 1
+    return-void
+.end method

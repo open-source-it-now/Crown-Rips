@@ -1,0 +1,31 @@
+package p523q7;
+
+import expo.modules.kotlin.jni.ExpectedType;
+import expo.modules.kotlin.types.AbstractC6297a;
+import kotlin.Unit;
+import kotlin.jvm.internal.Intrinsics;
+import p259V6.C2676d;
+import p384f7.EnumC6485a;
+
+/* JADX INFO: renamed from: q7.f0 */
+/* JADX INFO: compiled from: r8-map-id-2e31a9bd83731f5329019b7ac058d204e752a3c02438e3e67b0ebaec9a8f4b73 */
+/* JADX INFO: loaded from: classes3.dex */
+public final class C8779f0 extends AbstractC6297a {
+    @Override // expo.modules.kotlin.types.InterfaceC6298b
+    /* JADX INFO: renamed from: c */
+    public ExpectedType mo26963c() {
+        return new ExpectedType(EnumC6485a.f25031C);
+    }
+
+    @Override // expo.modules.kotlin.types.AbstractC6297a
+    /* JADX INFO: renamed from: d */
+    public /* bridge */ /* synthetic */ Object mo26962d(Object obj, C2676d c2676d, boolean z10) {
+        m37634e(obj, c2676d, z10);
+        return Unit.f30640a;
+    }
+
+    /* JADX INFO: renamed from: e */
+    public void m37634e(Object value, C2676d c2676d, boolean z10) {
+        Intrinsics.checkNotNullParameter(value, "value");
+    }
+}

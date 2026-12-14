@@ -1,0 +1,29 @@
+package com.google.android.gms.recaptchabase;
+
+import android.app.Activity;
+import android.content.Context;
+import com.google.android.gms.common.annotation.KeepForSdk;
+import com.google.android.gms.internal.internal.InternalRecaptchaBaseClient;
+import kotlin.Metadata;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: r8-map-id-2e31a9bd83731f5329019b7ac058d204e752a3c02438e3e67b0ebaec9a8f4b73 */
+/* JADX INFO: loaded from: classes3.dex */
+@KeepForSdk
+@Metadata(m34230d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007H\u0007J\u0010\u0010\u0004\u001a\u00020\u00052\u0006\u0010\b\u001a\u00020\tH\u0007¨\u0006\n"}, m34231d2 = {"Lcom/google/android/gms/recaptchabase/RecaptchaBase;", "", "<init>", "()V", "getClient", "Lcom/google/android/gms/recaptchabase/RecaptchaBaseClient;", "context", "Landroid/content/Context;", "activity", "Landroid/app/Activity;", "java.com.google.android.gmscore.integ.client.recaptchabase_recaptchabase_kt"}, m34232k = 1, m34233mv = {2, 0, 0}, m34235xi = 48)
+public final class RecaptchaBase {
+    public static final RecaptchaBase INSTANCE = new RecaptchaBase();
+
+    private RecaptchaBase() {
+    }
+
+    public static final RecaptchaBaseClient getClient(Activity activity) {
+        Intrinsics.checkNotNullParameter(activity, "activity");
+        return new InternalRecaptchaBaseClient(activity);
+    }
+
+    public static final RecaptchaBaseClient getClient(Context context) {
+        Intrinsics.checkNotNullParameter(context, "context");
+        return new InternalRecaptchaBaseClient(context);
+    }
+}

@@ -1,0 +1,41 @@
+.class public abstract Lq9/s$b;
+.super Ljava/lang/Object;
+.source "r8-map-id-2e31a9bd83731f5329019b7ac058d204e752a3c02438e3e67b0ebaec9a8f4b73"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lq9/s;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x409
+    name = "b"
+.end annotation
+
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lq9/s$b$a;,
+        Lq9/s$b$b;
+    }
+.end annotation
+
+
+# direct methods
+.method private constructor <init>()V
+    .locals 0
+
+    .line 2
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method public synthetic constructor <init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Lq9/s$b;-><init>()V
+
+    return-void
+.end method

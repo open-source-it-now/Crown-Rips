@@ -1,0 +1,162 @@
+package p215Ra;
+
+import java.lang.reflect.Array;
+import java.security.SecureRandom;
+import la.InterfaceC8232j;
+import p575ub.AbstractC9170a;
+
+/* JADX INFO: renamed from: Ra.i */
+/* JADX INFO: loaded from: classes.dex */
+abstract class AbstractC2234i {
+    /* JADX INFO: renamed from: a */
+    public static short[][] m8575a(short[][] sArr) {
+        short[][] sArr2 = new short[sArr.length][];
+        for (int i10 = 0; i10 < sArr.length; i10++) {
+            sArr2[i10] = AbstractC9170a.m39373g(sArr[i10]);
+        }
+        return sArr2;
+    }
+
+    /* JADX INFO: renamed from: b */
+    public static short[][][] m8576b(short[][][] sArr) {
+        short[][][] sArr2 = (short[][][]) Array.newInstance((Class<?>) short[].class, sArr.length, sArr[0].length);
+        for (int i10 = 0; i10 < sArr.length; i10++) {
+            for (int i11 = 0; i11 < sArr[0].length; i11++) {
+                sArr2[i10][i11] = AbstractC9170a.m39373g(sArr[i10][i11]);
+            }
+        }
+        return sArr2;
+    }
+
+    /* JADX INFO: renamed from: c */
+    public static short[][][] m8577c(SecureRandom secureRandom, int i10, int i11, int i12, boolean z10) {
+        byte[] bArr = new byte[z10 ? (((i11 + 1) * i11) / 2) * i10 : i10 * i11 * i12];
+        secureRandom.nextBytes(bArr);
+        short[][][] sArr = (short[][][]) Array.newInstance((Class<?>) Short.TYPE, i10, i11, i12);
+        int i13 = 0;
+        for (int i14 = 0; i14 < i11; i14++) {
+            for (int i15 = 0; i15 < i12; i15++) {
+                for (int i16 = 0; i16 < i10; i16++) {
+                    if (!z10 || i14 <= i15) {
+                        sArr[i16][i14][i15] = (short) (bArr[i13] & 255);
+                        i13++;
+                    }
+                }
+            }
+        }
+        return sArr;
+    }
+
+    /* JADX INFO: renamed from: d */
+    public static short[][] m8578d(SecureRandom secureRandom, int i10, int i11) {
+        byte[] bArr = new byte[i10 * i11];
+        secureRandom.nextBytes(bArr);
+        short[][] sArr = (short[][]) Array.newInstance((Class<?>) Short.TYPE, i10, i11);
+        for (int i12 = 0; i12 < i11; i12++) {
+            for (int i13 = 0; i13 < i10; i13++) {
+                sArr[i13][i12] = (short) (bArr[(i12 * i10) + i13] & 255);
+            }
+        }
+        return sArr;
+    }
+
+    /* JADX INFO: renamed from: e */
+    public static byte[] m8579e(short[][] sArr) {
+        int length = sArr.length;
+        int length2 = sArr[0].length;
+        byte[] bArr = new byte[length * length2];
+        for (int i10 = 0; i10 < length2; i10++) {
+            for (int i11 = 0; i11 < length; i11++) {
+                bArr[(i10 * length) + i11] = (byte) sArr[i11][i10];
+            }
+        }
+        return bArr;
+    }
+
+    /* JADX INFO: renamed from: f */
+    public static byte[] m8580f(short[][][] sArr, boolean z10) {
+        int length = sArr.length;
+        short[][] sArr2 = sArr[0];
+        int length2 = sArr2.length;
+        int length3 = sArr2[0].length;
+        byte[] bArr = new byte[z10 ? (((length2 + 1) * length2) / 2) * length : length * length2 * length3];
+        int i10 = 0;
+        for (int i11 = 0; i11 < length2; i11++) {
+            for (int i12 = 0; i12 < length3; i12++) {
+                for (short[][] sArr3 : sArr) {
+                    if (!z10 || i11 <= i12) {
+                        bArr[i10] = (byte) sArr3[i11][i12];
+                        i10++;
+                    }
+                }
+            }
+        }
+        return bArr;
+    }
+
+    /* JADX INFO: renamed from: g */
+    public static byte[] m8581g(InterfaceC8232j interfaceC8232j, byte[] bArr, int i10) {
+        int iMo4276e = interfaceC8232j.mo4276e();
+        interfaceC8232j.update(bArr, 0, bArr.length);
+        byte[] bArr2 = new byte[iMo4276e];
+        interfaceC8232j.mo4273a(bArr2, 0);
+        if (i10 == iMo4276e) {
+            return bArr2;
+        }
+        if (i10 < iMo4276e) {
+            return AbstractC9170a.m39378l(bArr2, i10);
+        }
+        byte[] bArrM39378l = AbstractC9170a.m39378l(bArr2, iMo4276e);
+        while (true) {
+            i10 -= iMo4276e;
+            if (i10 < iMo4276e) {
+                break;
+            }
+            interfaceC8232j.update(bArr2, 0, iMo4276e);
+            bArr2 = new byte[iMo4276e];
+            interfaceC8232j.mo4273a(bArr2, 0);
+            bArrM39378l = AbstractC9170a.m39374h(bArrM39378l, bArr2);
+        }
+        if (i10 <= 0) {
+            return bArrM39378l;
+        }
+        interfaceC8232j.update(bArr2, 0, iMo4276e);
+        byte[] bArr3 = new byte[iMo4276e];
+        interfaceC8232j.mo4273a(bArr3, 0);
+        int length = bArrM39378l.length;
+        byte[] bArrM39378l2 = AbstractC9170a.m39378l(bArrM39378l, length + i10);
+        System.arraycopy(bArr3, 0, bArrM39378l2, length, i10);
+        return bArrM39378l2;
+    }
+
+    /* JADX INFO: renamed from: h */
+    public static int m8582h(short[][] sArr, byte[] bArr, int i10) {
+        int length = sArr.length;
+        int length2 = sArr[0].length;
+        for (int i11 = 0; i11 < length2; i11++) {
+            for (int i12 = 0; i12 < length; i12++) {
+                sArr[i12][i11] = (short) (bArr[(i11 * length) + i10 + i12] & 255);
+            }
+        }
+        return length * length2;
+    }
+
+    /* JADX INFO: renamed from: i */
+    public static int m8583i(short[][][] sArr, byte[] bArr, int i10, boolean z10) {
+        short[][] sArr2 = sArr[0];
+        int length = sArr2.length;
+        int length2 = sArr2[0].length;
+        int i11 = 0;
+        for (int i12 = 0; i12 < length; i12++) {
+            for (int i13 = 0; i13 < length2; i13++) {
+                for (short[][] sArr3 : sArr) {
+                    if (!z10 || i12 <= i13) {
+                        sArr3[i12][i13] = (short) (bArr[i11 + i10] & 255);
+                        i11++;
+                    }
+                }
+            }
+        }
+        return i11;
+    }
+}

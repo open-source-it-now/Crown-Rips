@@ -1,0 +1,11 @@
+package p312a;
+
+/* JADX INFO: renamed from: a.a */
+/* JADX INFO: compiled from: r8-map-id-2e31a9bd83731f5329019b7ac058d204e752a3c02438e3e67b0ebaec9a8f4b73 */
+/* JADX INFO: loaded from: classes.dex */
+public final class C3173a {
+    /* JADX INFO: renamed from: a */
+    public final StackTraceElement m12345a() {
+        return AbstractC3174b.m12347b(new Exception(), AbstractC3175c.class.getSimpleName());
+    }
+}

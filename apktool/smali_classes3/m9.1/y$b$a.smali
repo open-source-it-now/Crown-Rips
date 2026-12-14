@@ -1,0 +1,58 @@
+.class final enum Lm9/y$b$a;
+.super Lm9/y$b;
+.source "r8-map-id-2e31a9bd83731f5329019b7ac058d204e752a3c02438e3e67b0ebaec9a8f4b73"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lm9/y$b;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x4008
+    name = null
+.end annotation
+
+
+# direct methods
+.method constructor <init>(Ljava/lang/String;ILm9/y$c;I)V
+    .locals 6
+
+    .line 1
+    const/4 v5, 0x0
+
+    .line 2
+    move-object v0, p0
+
+    .line 3
+    move-object v1, p1
+
+    .line 4
+    move v2, p2
+
+    .line 5
+    move-object v3, p3
+
+    .line 6
+    move v4, p4
+
+    .line 7
+    invoke-direct/range {v0 .. v5}, Lm9/y$b;-><init>(Ljava/lang/String;ILm9/y$c;ILm9/y$a;)V
+
+    .line 8
+    .line 9
+    .line 10
+    return-void
+.end method
+
+
+# virtual methods
+.method public c()Z
+    .locals 0
+
+    .line 1
+    const/4 p0, 0x0
+
+    .line 2
+    return p0
+.end method

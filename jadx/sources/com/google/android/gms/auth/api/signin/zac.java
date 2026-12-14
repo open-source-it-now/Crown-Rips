@@ -1,0 +1,16 @@
+package com.google.android.gms.auth.api.signin;
+
+import com.google.android.gms.common.api.Scope;
+import java.util.Comparator;
+
+/* JADX INFO: compiled from: r8-map-id-2e31a9bd83731f5329019b7ac058d204e752a3c02438e3e67b0ebaec9a8f4b73 */
+/* JADX INFO: loaded from: classes.dex */
+final class zac implements Comparator {
+    zac() {
+    }
+
+    @Override // java.util.Comparator
+    public final /* bridge */ /* synthetic */ int compare(Object obj, Object obj2) {
+        return ((Scope) obj).getScopeUri().compareTo(((Scope) obj2).getScopeUri());
+    }
+}

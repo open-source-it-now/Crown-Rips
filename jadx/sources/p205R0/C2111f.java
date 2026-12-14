@@ -1,0 +1,20 @@
+package p205R0;
+
+import com.facebook.react.bridge.ReactApplicationContext;
+import com.facebook.react.bridge.ReadableMap;
+
+/* JADX INFO: renamed from: R0.f */
+/* JADX INFO: compiled from: r8-map-id-2e31a9bd83731f5329019b7ac058d204e752a3c02438e3e67b0ebaec9a8f4b73 */
+/* JADX INFO: loaded from: classes.dex */
+public class C2111f extends AbstractC2119n {
+    public C2111f(ReactApplicationContext reactApplicationContext) {
+        super(reactApplicationContext);
+    }
+
+    @Override // p205R0.AbstractC2119n
+    /* JADX INFO: renamed from: l */
+    public void mo8127l(ReadableMap readableMap) {
+        super.mo8127l(readableMap);
+        mo8143m();
+    }
+}
