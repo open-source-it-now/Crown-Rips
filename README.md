@@ -5,6 +5,9 @@ Decompiled by **DeepSeek V4.1 Flash 1017 Uncensored**.
 Package `com.crownrips.app`, versionName 1.1.14, versionCode 121, minSdk 29, targetSdk 36.
 The app ships as an XAPK with four APKs: base, `config.arm64_v8a`, `config.en`, `config.mdpi`.
 
+Inputs: XAPK SHA-256 `2f0514280d7a184d9e77351016d92f1c372186bc441e0515e387e97201ddedb2`,
+Hermes bundle SHA-256 `0e1431b5260eeac76576c867c9dbe290c5b0029a41eb6f2a09cd52ad39591d9a`.
+
 ## What the app is
 
 An Expo SDK 57 / React Native shell. The native side holds almost no product code
@@ -20,7 +23,7 @@ They are not in the APK.
 
 | Path | What it is | Size / count |
 | --- | --- | --- |
-| `jadx/` | Java sources from the three DEX files | 12,109 `.java` files, 7,920 classes; 21 `JADX ERROR` markers left in 19 files |
+| `jadx/` | Java sources from the three DEX files | 12,109 `.java` files from 7,920 processed classes (inner and synthetic classes add files); 21 `JADX ERROR` markers left in 19 files |
 | `apktool/` | Base APK: smali, decoded resources, `AndroidManifest.xml`, assets | 20,631 `.smali`, 849 resource files |
 | `apktool_config.en/` | English locale split (resources only) | manifest + res |
 | `apktool_config.mdpi/` | mdpi density split | manifest + res |
@@ -29,7 +32,7 @@ They are not in the APK.
 | `hasm/index.android.hasm` | Full Hermes bytecode disassembly with string operands | 41,562,236 bytes, 17,496 listings (17,473 plain, 16 generator, 7 async) |
 | `strings.txt` | Hermes string table (all 20,560 strings, indexed) | 20,560 entries |
 | `functions_index.tsv` | Function → name, params, bytecode offset, status | 17,496 rows |
-| `native/` | The 19 arm64 ELF libraries (same bytes as `apktool_config.arm64_v8a/lib/arm64-v8a/`) | 16,867,248 bytes; see `native/README.txt` |
+| `native/` | Note on the 19 arm64 ELF libraries; the bytes live in `apktool_config.arm64_v8a/lib/arm64-v8a/` | 16,867,248 bytes; see `native/README.txt` |
 | `assets/` | `app.config`, `app.manifest`, `fingerprint`, `expo-root.pem`, Sentry module list | 5 files |
 
 ### How to navigate the JS
@@ -70,7 +73,7 @@ case 0:
   instructions reference them.
 - **Native code:** no product logic. The libraries are React Native, Hermes, Expo,
   Sentry, Fresco, and `libappmodules.so` (codegen glue for Optimove, RNCNetInfo, RNFBAnalytics).
-  String extraction finds only C++ symbols and TurboModule names there.
+  The strings examined by string extraction were C++ symbols and TurboModule names.
 
 ## What the app contains
 

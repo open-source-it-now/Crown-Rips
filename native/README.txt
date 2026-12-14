@@ -1,8 +1,9 @@
 Native libraries — Crown Rips 1.1.14 (arm64-v8a split)
 =====================================================
 
-19 ELF64 shared objects, 16,867,248 bytes total. These are the same bytes as
-decompiled/apktool_config.arm64_v8a/lib/arm64-v8a/.
+The 19 ELF64 shared objects of this build are stored once, in
+apktool_config.arm64_v8a/lib/arm64-v8a/ (16,867,248 bytes total).
+They are not duplicated here.
 
 Libraries
 ---------
@@ -28,15 +29,16 @@ libdatastore_shared_counter.so   7,112
 
 Tool results
 ------------
-Detect It Easy, deep + heuristics, on com.crownrips.app.apk:
+Detect It Easy, deep + heuristics, on the base APK:
   file types: APK
   detection:  "Package: com.crownrips.app (1.1.14)"
   no packer, protector, or dropper signature.
 
-FLOSS (static strings only; full scan exceeded the 110 s tool limit) on
-libappmodules.so:
+String extraction (static strings only; the full scan exceeded the 110 s
+tool limit, and the list was capped, so this covers an examined subset and
+not every string) on libappmodules.so:
   1,829 static strings, 0 stack strings, 0 decoded strings.
-  The strings are C++ mangled symbols for React Native TurboModule glue:
+  The strings examined are C++ mangled symbols for React Native TurboModule glue:
     _ZN8facebook5react34OptimoveReactNative_ModuleProvider...
     _ZN8facebook5react23NativeRNCNetInfoSpecJSI...
     _ZN8facebook5react31NativeRNFBTurboAnalyticsSpecJSI...
@@ -47,7 +49,7 @@ libappmodules.so:
 Conclusion
 ----------
 No product logic in native code. There is no Unity, IL2CPP, Unreal,
-flutter, or custom game engine. Every library name belongs to the
+Flutter, or custom game engine. Every library name belongs to the
 React Native / Expo / Sentry / Fresco toolchain, and the only
 app-linked surface is the generated TurboModule table in
 libappmodules.so.
